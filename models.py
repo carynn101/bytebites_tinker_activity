@@ -26,8 +26,25 @@ class Menu:
     def __init__(self):
         self.items = []  # list of Item objects
 
+    def add_item(self, item):
+        # Adds a single Item to the menu.
+        self.items.append(item)
+
+    def filter_by_category(self, category):
+        # Returns the items whose category matches the given category.
+        return [item for item in self.items if item.category == category]
+
+    def sort_by_popularity(self):
+        # Returns the items sorted by popularity_rating, highest first.
+        return sorted(self.items, key=lambda item: item.popularity_rating, reverse=True)
+
 
 class Transaction:
     def __init__(self, items):
         self.items = items  # list of selected Item objects
         self.total_cost = 0  # computed later by compute_total_cost()
+
+    def compute_total_cost(self):
+        # Sums the price of every item in this transaction and stores the result.
+        self.total_cost = sum(item.price for item in self.items)
+        return self.total_cost
